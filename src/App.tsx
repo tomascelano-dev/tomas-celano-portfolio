@@ -46,6 +46,14 @@ type Content = {
     previewAlt: string
     previewLabel: string
   }
+  services: {
+    eyebrow: string
+    heading: string
+    copy: string
+    cta: string
+    listHeading: string
+    items: { label: string; text: string; href: string }[]
+  }
   projects: Project[]
   contact: {
     eyebrow: string
@@ -80,6 +88,35 @@ const content: Record<Lang, Content> = {
       contactBtn: 'Contact',
       previewAlt: 'RepairShop Management System dashboard preview',
       previewLabel: 'Featured project preview',
+    },
+    services: {
+      eyebrow: 'Services',
+      heading: 'I automate processes for service businesses.',
+      copy: 'If your business has a task that repeats every day and depends on someone remembering it, it can almost always be automated. I build the whole thing: the integration, the tests, the deployment and the data backups. Everything I offer here I have already built in one of the projects below.',
+      cta: 'Tell me about your case',
+      listHeading: 'What I automate',
+      items: [
+        {
+          label: 'Appointments and front desk',
+          text: 'a schedule with capacity per slot, session packages and a daily cash register.',
+          href: '#agendocita-title',
+        },
+        {
+          label: 'Estimates and payments',
+          text: 'orders with an estimate the customer approves from a link, Mercado Pago payments and electronic invoicing.',
+          href: '#repairshop-title',
+        },
+        {
+          label: 'Price lists',
+          text: "from your suppliers' lists to a list ready for WhatsApp, with your markup applied.",
+          href: '#precios-mcp-title',
+        },
+        {
+          label: 'WhatsApp and Instagram enquiries',
+          text: 'every message classified, follow-ups scheduled and conversions reported back to Meta Ads.',
+          href: '#leadpipeline-title',
+        },
+      ],
     },
     projects: [
       {
@@ -263,7 +300,7 @@ const content: Record<Lang, Content> = {
     ],
     contact: {
       eyebrow: 'Contact',
-      heading: 'Available for backend, automation and AI roles, and for freelance projects.',
+      heading: 'Available for automation projects, and for backend, automation and AI roles.',
       github: 'GitHub Profile',
       linkedin: 'LinkedIn',
       email: 'Email',
@@ -282,6 +319,35 @@ const content: Record<Lang, Content> = {
       contactBtn: 'Contacto',
       previewAlt: 'Vista previa del dashboard de RepairShop Management System',
       previewLabel: 'Vista previa del proyecto destacado',
+    },
+    services: {
+      eyebrow: 'Servicios',
+      heading: 'Automatizo procesos para negocios de servicios.',
+      copy: 'Si en tu negocio hay una tarea que se repite todos los días y depende de que alguien se acuerde, casi siempre se puede automatizar. Armo el sistema completo: la integración, las pruebas, el deploy y el respaldo de los datos. Todo lo que ofrezco acá ya lo construí en alguno de los proyectos de abajo.',
+      cta: 'Contame tu caso',
+      listHeading: 'Qué automatizo',
+      items: [
+        {
+          label: 'Turnos y recepción',
+          text: 'agenda con cupo por franja, paquetes de sesiones y caja diaria.',
+          href: '#agendocita-title',
+        },
+        {
+          label: 'Presupuestos y cobros',
+          text: 'órdenes con presupuesto que el cliente aprueba desde un link, pagos por Mercado Pago y factura electrónica.',
+          href: '#repairshop-title',
+        },
+        {
+          label: 'Listas de precios',
+          text: 'de las listas de tus proveedores a la lista lista para mandar por WhatsApp, con tu markup.',
+          href: '#precios-mcp-title',
+        },
+        {
+          label: 'Consultas por WhatsApp e Instagram',
+          text: 'cada mensaje clasificado, seguimientos agendados y conversiones reportadas a Meta Ads.',
+          href: '#leadpipeline-title',
+        },
+      ],
     },
     projects: [
       {
@@ -465,7 +531,7 @@ const content: Record<Lang, Content> = {
     ],
     contact: {
       eyebrow: 'Contacto',
-      heading: 'Disponible para roles de backend, automatización e IA, y para proyectos freelance.',
+      heading: 'Disponible para proyectos de automatización y para roles de backend, automatización e IA.',
       github: 'Perfil de GitHub',
       linkedin: 'LinkedIn',
       email: 'Email',
@@ -609,6 +675,34 @@ function App() {
         </div>
         <div className="hero__preview" aria-label={t.hero.previewLabel}>
           <img src="/screenshots/dashboard.png" alt={t.hero.previewAlt} />
+        </div>
+      </section>
+
+      <section className="section" id="services" aria-labelledby="services-title">
+        <div className="section__header">
+          <p className="eyebrow">{t.services.eyebrow}</p>
+          <h2 id="services-title">{t.services.heading}</h2>
+        </div>
+        <div className="project__grid">
+          <div className="project__summary">
+            <p>{t.services.copy}</p>
+            <div className="link-row">
+              <a className="text-link" href="#contact">
+                {t.services.cta}
+              </a>
+            </div>
+          </div>
+          <div className="problem">
+            <h3>{t.services.listHeading}</h3>
+            {t.services.items.map((item) => (
+              <p key={item.href}>
+                <a className="text-link" href={item.href}>
+                  {item.label}
+                </a>
+                : {item.text}
+              </p>
+            ))}
+          </div>
         </div>
       </section>
 
