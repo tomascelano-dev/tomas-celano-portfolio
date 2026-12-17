@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puerta Oeste Propiedades · Venta y alquiler en el oeste (web de muestra)</title>
+<meta name="description" content="Web de muestra para inmobiliarias chicas: propiedades con filtro, consulta por WhatsApp, video recorrido y tasaciones.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --fondo:#F6F7F5; --blanco:#FFFFFF; --tinta:#16232E; --gris:#5E6B73; --linea:#DFE4E1;
+    --verde:#1F6F5C; --verde-osc:#16523F; --dorado:#C49A3A; --wa:#1F9D55;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"DM Sans",system-ui,sans-serif;color:var(--tinta);background:var(--fondo);line-height:1.55;font-size:16px}
+  a{color:inherit}
+  .demo{background:var(--tinta);color:#E7EEEA;font-size:13px;text-align:center;padding:8px 14px}
+  .demo b{color:#F0D58C}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  header.nav{position:sticky;top:0;z-index:10;background:rgba(246,247,245,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .marca{font-family:"DM Serif Display",serif;font-size:23px;text-decoration:none;display:flex;align-items:center;gap:9px}
+  .marca i{width:28px;height:28px;border-radius:8px;background:var(--verde);display:inline-block;position:relative}
+  .marca i::after{content:"";position:absolute;left:8px;top:7px;width:12px;height:14px;border:2px solid #fff;border-bottom:0;border-radius:6px 6px 0 0}
+  .nav nav a{text-decoration:none;font-size:14px;margin-left:22px;color:var(--gris)}
+  .nav nav a.tel{color:var(--verde);font-weight:700}
+  @media(max-width:760px){.nav nav a:not(.tel){display:none}}
+
+  .hero{position:relative;padding:70px 0 120px;color:#fff;
+    background:linear-gradient(180deg,rgba(22,35,46,.25),rgba(22,35,46,.75)),
+    radial-gradient(130% 120% at 75% 10%,#8FB3A5 0%,#3E6E62 45%,#16232E 100%)}
+  .hero::after{content:"Acá va una foto o video de una propiedad tuya";position:absolute;right:16px;top:14px;font-size:12px;background:rgba(0,0,0,.35);padding:5px 10px;border-radius:999px}
+  .hero h1{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(36px,5.6vw,60px);line-height:1.05;max-width:13em}
+  .hero p{font-size:18px;opacity:.88;max-width:32em;margin-top:14px}
+
+  .buscador{background:var(--blanco);border-radius:20px;box-shadow:0 18px 40px rgba(22,35,46,.16);padding:16px;margin-top:-64px;position:relative;z-index:2;
+    display:grid;grid-template-columns:repeat(3,1fr) auto;gap:10px}
+  @media(max-width:760px){.buscador{grid-template-columns:1fr 1fr}.buscador .btn{grid-column:1/-1}}
+  .buscador label{font-size:12px;color:var(--gris);display:flex;flex-direction:column;gap:4px}
+  select{font:inherit;font-size:15px;padding:11px 12px;border:1px solid var(--linea);border-radius:12px;background:#fff;color:var(--tinta)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+  .btn-prim{background:var(--verde);color:#fff}
+  .btn-prim:hover{background:var(--verde-osc)}
+  .btn-sec{background:var(--blanco);border:1px solid var(--linea);color:var(--tinta)}
+  .btn-wa{background:var(--wa);color:#fff}
+
+  section{padding:60px 0}
+  h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(30px,4vw,40px);line-height:1.1;margin-bottom:8px}
+  .sub{color:var(--gris);margin-bottom:26px;max-width:38em}
+  .cuenta{font-size:14px;color:var(--gris);margin-bottom:14px}
+
+  .grilla{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:960px){.grilla{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.grilla{grid-template-columns:1fr}}
+  .prop{background:var(--blanco);border:1px solid var(--linea);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+  .prop .img{aspect-ratio:4/3;position:relative}
+  .prop .chip{position:absolute;left:12px;top:12px;background:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+  .prop .video{position:absolute;right:12px;top:12px;background:rgba(22,35,46,.78);color:#fff;font-size:12px;padding:4px 10px;border-radius:999px}
+  .prop .cuerpo{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .prop .precio{font-size:22px;font-weight:700}
+  .prop .precio small{font-size:13px;color:var(--gris);font-weight:500}
+  .prop .tit{font-weight:500}
+  .prop .barrio{font-size:14px;color:var(--gris)}
+  .prop .carac{display:flex;gap:14px;font-size:13px;color:var(--gris);border-top:1px solid var(--linea);padding-top:10px;margin-top:8px}
+  .prop .acc{display:flex;gap:8px;margin-top:14px}
+  .prop .acc .btn{flex:1;padding:11px 10px;font-size:14px}
+  .vacio{display:none;background:var(--blanco);border:1px dashed var(--linea);border-radius:18px;padding:28px;text-align:center;color:var(--gris)}
+
+  .tasar{background:var(--tinta);color:#fff;border-radius:28px;padding:40px 32px;display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
+  .tasar h2{color:#fff}
+  .tasar p{opacity:.8}
+  .tasar ul{list-style:none;display:grid;gap:10px;font-size:15px}
+  .tasar li::before{content:"✓";color:var(--dorado);font-weight:700;margin-right:10px}
+  @media(max-width:820px){.tasar{grid-template-columns:1fr}}
+
+  .nos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:820px){.nos{grid-template-columns:1fr}}
+  .nos div{background:var(--blanco);border:1px solid var(--linea);border-radius:18px;padding:22px}
+  .nos b{display:block;font-size:17px;margin-bottom:4px}
+  .nos span{font-size:14px;color:var(--gris)}
+
+  footer{padding:30px 0 90px;font-size:13px;color:var(--gris);text-align:center;border-top:1px solid var(--linea)}
+  .flotante{position:fixed;right:18px;bottom:18px;z-index:20;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.2);transition:opacity .25s,transform .25s}
+  .flotante.oculto{opacity:0;transform:translateY(12px);pointer-events:none}
+</style>
+</head>
+<body>
+
+<div class="demo"><b>Web de muestra.</b> La inmobiliaria y las propiedades son inventadas: así podría verse la tuya.</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="marca" href="#"><i></i>Puerta Oeste</a>
+    <nav>
+      <a href="#propiedades">Propiedades</a>
+      <a href="#tasaciones">Tasaciones</a>
+      <a href="#nosotros">Nosotros</a>
+      <a class="tel" href="https://wa.me/?text=Hola%2C%20quer%C3%ADa%20hacer%20una%20consulta" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <h1>Tu próxima casa en el oeste, con precio y video a la vista.</h1>
+      <p>Departamentos, casas y PH en venta y alquiler en Ramos Mejía, Haedo, Morón y Castelar. Cada propiedad con su recorrido en video.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <form class="buscador" id="buscador" onsubmit="return false">
+      <label>Operación
+        <select id="f-op"><option value="">Todas</option><option>Venta</option><option>Alquiler</option></select>
+      </label>
+      <label>Tipo
+        <select id="f-tipo"><option value="">Todos</option><option>Departamento</option><option>Casa</option><option>PH</option></select>
+      </label>
+      <label>Zona
+        <select id="f-zona"><option value="">Todas</option><option>Ramos Mejía</option><option>Haedo</option><option>Morón</option><option>Castelar</option></select>
+      </label>
+      <button class="btn btn-prim" type="button" onclick="document.getElementById('propiedades').scrollIntoView()">Ver propiedades</button>
+    </form>
+  </div>
+
+  <section id="propiedades">
+    <div class="wrap">
+      <h2>Propiedades</h2>
+      <p class="sub">Precios publicados y fotos reales de cada propiedad. Tocá «Consultar» y nos llega el mensaje con la propiedad ya indicada.</p>
+      <div class="cuenta" id="cuenta"></div>
+      <div class="grilla" id="grilla"></div>
+      <div class="vacio" id="vacio">No hay propiedades con esos filtros. <a href="https://wa.me/?text=Hola%2C%20estoy%20buscando%20una%20propiedad" target="_blank" rel="noopener">Contanos qué buscás</a> y te avisamos cuando entre una.</div>
+    </div>
+  </section>
+
+  <section id="tasaciones">
+    <div class="wrap">
+      <div class="tasar">
+        <div>
+          <h2>¿Querés vender o alquilar?</h2>
+          <p>Te tasamos la propiedad sin cargo y te mostramos cómo la publicaríamos.</p>
+          <div style="margin-top:20px"><a class="btn btn-wa" href="https://wa.me/?text=Hola%2C%20quiero%20tasar%20mi%20propiedad" target="_blank" rel="noopener">Pedir tasación por WhatsApp</a></div>
+        </div>
+        <ul>
+          <li>Tasación en 48 h</li>
+          <li>Fotos profesionales y video recorrido para redes</li>
+          <li>Publicación en esta web y en los portales</li>
+          <li>Te avisamos de cada consulta y cada visita</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="nosotros">
+    <div class="wrap">
+      <h2>Nosotros</h2>
+      <p class="sub">Acá va la historia de tu inmobiliaria, el número de matrícula y quiénes atienden.</p>
+      <div class="nos">
+        <div><b>Del barrio</b><span>Conocemos cada cuadra de la zona donde trabajamos.</span></div>
+        <div><b>Matrícula a la vista</b><span>Corredor/a responsable y número de matrícula.</span></div>
+        <div><b>Respuesta en el día</b><span>Por WhatsApp, de lunes a sábado.</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Web de muestra hecha por Tomás Celano · La inmobiliaria, las direcciones y los precios son inventados.</footer>
+
+<a class="flotante" href="https://wa.me/?text=Hola%2C%20quer%C3%ADa%20hacer%20una%20consulta" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>
+</a>
+
+<script>
+  // Propiedades de ejemplo: en una web real salen de una planilla que edita la inmobiliaria.
+  const PROPS = [
+    {op:"Venta",tipo:"Departamento",zona:"Ramos Mejía",tit:"Depto 3 ambientes con balcón",precio:"72.000 USD",amb:3,m2:68,cochera:false,video:true,col:["#9DB8AE","#4E7A6E"]},
+    {op:"Venta",tipo:"Casa",zona:"Castelar",tit:"Casa con jardín y parrilla",precio:"145.000 USD",amb:4,m2:160,cochera:true,video:true,col:["#C9B79C","#7D6A4F"]},
+    {op:"Alquiler",tipo:"Departamento",zona:"Morón",tit:"Monoambiente a 2 cuadras de la estación",precio:"$ 380.000",per:"/ mes",amb:1,m2:32,cochera:false,video:false,col:["#A9B6C9","#56657E"]},
+    {op:"Venta",tipo:"PH",zona:"Haedo",tit:"PH al frente, sin expensas",precio:"89.000 USD",amb:3,m2:85,cochera:false,video:true,col:["#C7A9A0","#7C5A50"]},
+    {op:"Alquiler",tipo:"Casa",zona:"Castelar",tit:"Casa 3 ambientes con patio",precio:"$ 650.000",per:"/ mes",amb:3,m2:110,cochera:true,video:true,col:["#B4C3A2","#5F7349"]},
+    {op:"Venta",tipo:"Departamento",zona:"Morón",tit:"Depto 2 ambientes a estrenar",precio:"64.500 USD",amb:2,m2:48,cochera:false,video:false,col:["#B9B0C9","#655A7C"]}
+  ];
+  const $ = id => document.getElementById(id);
+  const wa = t => "https://wa.me/?text=" + encodeURIComponent(t);
+  function pintar(){
+    const op=$("f-op").value, tipo=$("f-tipo").value, zona=$("f-zona").value;
+    const lista = PROPS.filter(p => (!op||p.op===op)&&(!tipo||p.tipo===tipo)&&(!zona||p.zona===zona));
+    $("cuenta").textContent = lista.length + (lista.length===1?" propiedad":" propiedades");
+    $("vacio").style.display = lista.length ? "none" : "block";
+    $("grilla").innerHTML = lista.map(p => `
+      <article class="prop">
+        <div class="img" style="background:radial-gradient(130% 110% at 30% 20%,${p.col[0]} 0%,${p.col[1]} 100%)">
+          <span class="chip">${p.op}</span>${p.video?'<span class="video">▶ Video recorrido</span>':''}
+        </div>
+        <div class="cuerpo">
+          <div class="precio">${p.precio} ${p.per?`<small>${p.per}</small>`:''}</div>
+          <div class="tit">${p.tit}</div>
+          <div class="barrio">${p.tipo} · ${p.zona}</div>
+          <div class="carac"><span>${p.amb} amb.</span><span>${p.m2} m²</span><span>${p.cochera?'Con cochera':'Sin cochera'}</span></div>
+          <div class="acc">
+            <a class="btn btn-wa" href="${wa('Hola, quería consultar por: '+p.tit+' ('+p.zona+', '+p.precio+')')}" target="_blank" rel="noopener">Consultar</a>
+            <a class="btn btn-sec" href="${wa('Hola, quiero coordinar una visita a: '+p.tit+' ('+p.zona+')')}" target="_blank" rel="noopener">Pedir visita</a>
+          </div>
+        </div>
+      </article>`).join("");
+  }
+  ["f-op","f-tipo","f-zona"].forEach(id => $(id).addEventListener("change", pintar));
+  pintar();
+  // El botón flotante aparece recién después del inicio, para no tapar el buscador.
+  const flot = document.querySelector(".flotante");
+  const mirar = () => flot.classList.toggle("oculto", scrollY < 500);
+  addEventListener("scroll", mirar, {passive:true}); mirar();
+</script>
+</body>
+</html>
